@@ -1,0 +1,276 @@
+import 'package:flutter/material.dart';
+import 'productsection.dart';
+import 'navbarpage/profile.dart';
+import 'navbarpage/setting.dart';
+import 'app_lang.dart';
+
+class shoppingscreen extends StatefulWidget {
+  const shoppingscreen({super.key});
+  @override
+  State<shoppingscreen> createState() => _shoppingscreenState();
+}
+
+class _shoppingscreenState extends State<shoppingscreen> {
+    int selectedIndex = 0;
+    String searchQuery = '';
+   List<dynamic> allProducts =  [
+    {
+      'title': 'iPhone 17 Pro Max',
+      'price': '\$1100',
+      'image': 'assets/product1.jpg',
+      'details':[
+       {'key': 'specStorage', 'value': '512 GB'},
+       {'key': 'specColor', 'value': 'Cosmic Orange'},
+       {'key': 'specSecurity', 'value': 'Face ID'},
+       {'key': 'specTax', 'value': 'Tax Paid'},
+       {'key': 'specWarranty', 'value': '2 Years Official Warranty'},
+       {'key': 'wirelessProvider', 'value': 'unlocked'}
+      ]
+    },
+    {
+      'title': 'Smart Watch Series 11',
+      'price': '\$200',
+      'image': 'assets/smart-watch.jpg',
+      'details':[
+        {'key': 'specStorage', 'value': '32 GB'},
+        {'key': 'specColor', 'value': 'Black'},
+        {'key': 'specSecurity', 'value': 'Sleep Score, Fitness Tracker, Health Monitoring, Always-On Display, Water Resistant'},
+        {'key': 'specWarranty', 'value': '2 Years Official Warranty'},
+      ]
+    },
+    {
+      'title': 'Air Pods 4',
+      'price': '\$100',
+      'image': 'assets/air-pods.jpg',
+      'details': [
+        {'key': 'WirelessCommunication', 'value': 'Bluetooth'},
+        {'key': 'specColor', 'value': 'White'},
+        {'key': 'specSecurity', 'value': 'Active Noise Cancellation, Adaptive Audio, Transparency Mode, Personalized Spatial Audio, USB-C Charging Case, Wireless Charging, H2 Chip'},
+      ]
+    },
+    {
+      'title': 'Laptop  MacBook Air',
+      'price': '\$1500',
+      'image': 'assets/Apple_16-inch-MacBook-Pro.jpg',
+       'details': [
+         {'key': 'specStorage', 'value': '16GB RAM and 512GB SSD Storage'},
+         {'key': 'specColor', 'value': 'Grey'},
+         {'key': 'specSecurity', 'value': 'M5 chip: AI and Apple Intelligence , CPU Speed:4.4 , 12MP Center Stage Camera Midnight'},
+         {'key': 'screenSize', 'value': '	13.6 Inches'},
+       ]
+    },
+    {
+      'title': 'Apple Accessories',
+      'price': '\$100',
+      'image': 'assets/homecollection-small.jpg',
+    },
+    {
+      'title': 'iphone 18 pro max',
+      'price': '\$1200',
+      'image': 'assets/iphone18.jpg',
+      'details':[
+       {'key': 'specStorage', 'value': '256 GB'},
+       {'key': 'specColor', 'value': 'Burgundy'},
+       {'key': 'specSecurity', 'value': 'All-Day Battery Life, 48MP Fusion Main Camera with Variable Aperture'},
+       {'key': 'specTax', 'value': 'Tax Paid'},
+       {'key': 'specWarranty', 'value': '2 Years Official Warranty'},
+       {'key': 'wirelessProvider', 'value': 'unlocked'},
+       {'key': 'screenSize', 'value': '	6.9 Inches'},
+      ]
+    },
+    {
+      'title': 'iphone 13 pacakege',
+      'price': '\$300',
+      'image': 'assets/images.jpg',
+    }, 
+  ];
+
+  final List<dynamic> hotOffers = const [
+    {'title': 'Offer 1: 20% off phones', 'image': 'assets/product1.jpg'},
+    {'title': 'Offer 2: Buy 1 get 1 free', 'image': 'assets/air-pods.jpg'},
+    {'title': 'Offer 3: Weekend flash sale', 'image': 'assets/Apple_16-inch-MacBook-Pro.jpg'},
+    {'title': 'Offer 4: Free delivery', 'image': 'assets/iphone18.jpg'},
+    {'title': 'Offer 5: Bundle discount', 'image': 'assets/images.jpg'},
+  ];
+  
+  final List<String> pageTitles = const [
+    'homeTitle',
+    'profileTitle',
+    'settingsTitle ',
+  ];
+  @override
+  Widget build(BuildContext context) {
+    final screenWidth = MediaQuery.of(context).size.width;
+    final filteredProducts = allProducts
+        .where(
+          (item) => item['title']!.toLowerCase().contains(
+                searchQuery.toLowerCase(),
+              ),
+        )
+        .toList();
+    List<Widget> pages = [
+      Home(screenWidth, filteredProducts),
+      Profile(),
+      Setting(),
+    ];
+
+    return Scaffold(
+      drawer: Container(
+          color: Colors.white,
+          width: screenWidth * 0.8,
+          child: ListView(
+            children: [
+              const ListTile(
+                title: Text("contact us"),
+                subtitle: Text("contact info "),
+                trailing: Icon(Icons.contact_mail),
+              ),
+              ListTile(
+                onTap: () {
+                  Navigator.of(context).pop();
+                  Navigator.of(context).pop();
+                },
+                title: const Text("Log out"),
+                subtitle: const Text("contact info"),
+                trailing: const Icon(Icons.logout),
+              ),
+            ],
+          )),
+      appBar: AppBar(
+        title:  Text(tr(currentPageTitle())),
+        backgroundColor: Colors.blue,
+        centerTitle: true,
+        actions: [
+        AppLang(
+            onChanged: () {
+            setState(() {});
+      },
+    ),
+  ],
+      ),
+      body:Directionality(
+        textDirection:
+             currentLang == 'ar' ? TextDirection.rtl : TextDirection.ltr,
+       child:IndexedStack(
+         index: selectedIndex,
+         children: pages,
+         ),
+      ),
+      bottomNavigationBar: BottomNavigationBar(
+        currentIndex: selectedIndex,
+        onTap: (index) {
+          setState(() {
+            selectedIndex = index;
+          });
+        },
+        items: const [
+          BottomNavigationBarItem(
+            icon: Icon(Icons.home),
+            label: 'Home',
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.person),
+            label: 'Profile',
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.settings),
+            label: 'Settings',
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget Home(
+    double screenWidth,
+    List<dynamic> filteredProducts,
+  ) {
+    return SingleChildScrollView(
+        padding: EdgeInsets.all(screenWidth * 0.04),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, 
+        children: [
+          TextField(
+            onChanged: (value) {
+              setState(() {
+                searchQuery = value;
+              });
+            },
+            decoration: InputDecoration(
+              hintText: tr( 'searchHint'),
+              prefixIcon: const Icon(Icons.search),
+              border: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(10),
+              ),
+            ),
+          ),
+          const SizedBox(height: 15),
+          ProductSection(products: filteredProducts),
+          const SizedBox(height: 20),
+           Text(
+           tr('hotOffers'),
+            style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+          ),
+          const SizedBox(height: 10),
+          ListView.builder(
+              shrinkWrap: true,
+              physics: const NeverScrollableScrollPhysics(),
+              itemCount: hotOffers.length,
+              itemBuilder: (context, index) {
+                final offer = hotOffers[index];
+                return Card(
+                  margin: const EdgeInsets.only(bottom: 10),
+                  child: ListTile(
+                  leading: ClipRRect(
+                    borderRadius: BorderRadius.circular(8),
+                    child: Image.asset(
+                      offer['image'],
+                      width: 70,
+                      height: 70,
+                      fit: BoxFit.cover,
+                    ),
+                  ),
+                  title: Text(
+                    offer['title'],
+                    style: const TextStyle(fontWeight: FontWeight.w600),
+                  ),
+                  onTap: () => openOfferDetails(context, offer),
+                 ),
+               );
+             },
+           ),
+         ],
+        )
+      );
+  }
+  String currentPageTitle() {
+  if (selectedIndex == 0) return tr('homeTitle');
+  if (selectedIndex == 1) return tr('profileTitle');
+  return tr('settingsTitle');
+    }
+
+ void openOfferDetails(BuildContext context, Map offer) {
+    Navigator.push(context,
+      MaterialPageRoute(
+        builder: (context) => Directionality(textDirection:
+              currentLang == 'ar' ? TextDirection.rtl : TextDirection.ltr,
+          child: Scaffold(
+            appBar: AppBar(title: Text(offer['title']), backgroundColor: Colors.blue),
+            body: Padding(
+              padding: const EdgeInsets.all(16),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Image.asset(offer['image'], height: 220, width: double.infinity, fit: BoxFit.cover),
+                  const SizedBox(height: 15),
+                  Text(offer['title'], style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold)),
+                  const SizedBox(height: 10),
+                  Text(offer['description'] ?? tr('availableNow'), style: const TextStyle(fontSize: 16)),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
