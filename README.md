@@ -44,32 +44,38 @@ flutter run -d chrome
 ### Phase 1: Project Creation & Flutter CLI Setup
 Creating the project structure via `flutter create first_flutter_project`, verifying `flutter --version`, and opening the workspace in VS Code (`code .`).
 
-![Phase 1](screenshots/phase1.png)
+![Phase 1](<img width="1658" height="889" alt="phase1" src="https://github.com/user-attachments/assets/1e6daa16-9a6e-4a2e-bd97-3598a105a7d9" />
+)
 
 ### Phase 2: Assets & Image Rendering
 Configuring `pubspec.yaml` assets and rendering local and network images inside the layout.
 
-![Phase 2](screenshots/phase2.jpg)
+![Phase 2](<img width="1278" height="889" alt="phase2" src="https://github.com/user-attachments/assets/ff7c0c3d-3dcd-403a-a166-f5d81abe8224" />
+)
 
 ### Phase 3: Home View & Product Catalog
 Building the main shopping screen with product search, product grid/cards, and bottom navigation (`Home`, `Profile`, `Settings`).
 
-![Phase 3](screenshots/phase3.jpg)
+![Phase 3](<img width="1282" height="882" alt="phase3" src="https://github.com/user-attachments/assets/aacd6432-2d71-442f-a853-cac09575d088" />
+)
 
 ### Phase 4: Sign Up Form & Validation
 Implementing input fields (`Full Name`, `Email`, `Password`, `Confirm Password`) with visibility toggles and validation.
 
-![Phase 4](screenshots/phase4.jpg)
+![Phase 4](<img width="1287" height="885" alt="phase4" src="https://github.com/user-attachments/assets/55398957-6704-47ec-a4d3-4c34c9e426a6" />
+)
 
 ### Phase 5: Account Creation Confirmation Dialog
 Displaying an alert dialog (`Account created successfully`) upon valid form submission.
 
-![Phase 5](screenshots/phase5.png)
+![Phase 5](<img width="1290" height="892" alt="phase5" src="https://github.com/user-attachments/assets/3e2598cc-3860-4940-8cdf-d5dc536a50e7" />
+)
 
 ### Phase 6: Bilingual Localization (`RTL` / `LTR`)
 Switching seamlessly between English (`LTR`) and Arabic (`RTL`) with dynamic layout mirroring.
 
-![Phase 6](screenshots/phase6.jpg)
+![Phase 6](<img width="1281" height="876" alt="phase6" src="https://github.com/user-attachments/assets/1e96402b-1f84-4c5a-a2c5-95c1639266ea" />
+)
 
 ## Author
 
